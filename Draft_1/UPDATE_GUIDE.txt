@@ -1,0 +1,363 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║           MAURYA CRM — UPDATE & PATCH MANAGEMENT SYSTEM                       ║
+║                                                                               ║
+║           How to Update Your App Without Losing Any Data                     ║
+║           Modular Architecture for Easy Future Maintenance                    ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+🎯 KEY PRINCIPLE
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ YOUR DATA IS SACRED
+   • database.json contains ALL your data (clients, fees, partners, etc.)
+   • Updates NEVER touch database.json
+   • Your data survives any update
+   • Always backed up automatically during updates
+
+✅ MODULAR ARCHITECTURE
+   • HTML file (CRM_RBAC_Final.html) — Can be updated anytime
+   • C# Server (Server.cs) — Can be updated anytime
+   • Database (database.json) — NEVER touched by updates
+   • Each component is independent and replaceable
+
+
+📋 APPLICATION FILE STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+C:\Maurya_CRM\
+├── CRM_RBAC_Final.html       ← UI/Frontend (can be updated)
+├── Server.cs                  ← Backend code (can be updated)
+├── Maurya_CRM_Server.exe      ← Compiled server (regenerated after update)
+├── database.json              ← YOUR DATA ⭐ NEVER LOSES THIS!
+├── compile_server.bat         ← Recompile script
+├── start_server.bat           ← Launcher
+├── update_app.bat             ← NEW! Auto-update script
+└── (backup files)             ← Automatic backups created
+
+
+🔄 HOW UPDATES WORK
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE UPDATE:
+┌──────────────────────────┐
+│ Current Application      │
+├──────────────────────────┤
+│ CRM_RBAC_Final.html      │ ← Old version
+│ Server.cs                │ ← Old version
+│ Maurya_CRM_Server.exe    │ ← Compiled from old
+│ database.json            │ ← Your data (safe)
+└──────────────────────────┘
+
+RECEIVING UPDATE:
+You get files like:
+  • CRM_RBAC_Final_NEW.html   ← New HTML file
+  • Server_NEW.cs             ← New Server code (optional)
+
+RUNNING UPDATE:
+┌──────────────────────────┐
+│ Update Process           │
+├──────────────────────────┤
+│ 1. Backup database.json  │
+│ 2. Replace HTML file     │
+│ 3. Replace Server.cs     │
+│ 4. Verify database intact│
+│ 5. Restore if anything   │
+│    goes wrong            │
+└──────────────────────────┘
+
+AFTER UPDATE:
+┌──────────────────────────┐
+│ Updated Application      │
+├──────────────────────────┤
+│ CRM_RBAC_Final.html      │ ← NEW version
+│ Server.cs                │ ← NEW version
+│ Maurya_CRM_Server.exe    │ ← Needs recompile
+│ database.json            │ ← YOUR DATA ✅ INTACT!
+│ database_backup_*.json   │ ← Safety backup
+└──────────────────────────┘
+
+
+🚀 HOW TO APPLY AN UPDATE (3 Steps)
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Get Update Files
+  You receive an update file containing:
+    • CRM_RBAC_Final_NEW.html (new version of HTML)
+    • Server_NEW.cs (optional, if server changed)
+  
+  Place these files in C:\Maurya_CRM\ folder
+
+STEP 2: Run Update Script
+  Double-click: update_app.bat
+  
+  The script will:
+  ✅ Backup your database.json automatically
+  ✅ Replace CRM_RBAC_Final.html with new version
+  ✅ Replace Server.cs with new version (if provided)
+  ✅ Verify everything is OK
+  ✅ Show you what was updated
+
+STEP 3: Recompile & Restart (if server was updated)
+  If Server.cs was updated:
+    1. Double-click: compile_server.bat
+    2. Right-click: start_server.bat → Run as Administrator
+  
+  If only HTML was updated:
+    1. Just restart: start_server.bat
+    2. No recompile needed
+
+
+✅ WHAT HAPPENS TO YOUR DATA
+═══════════════════════════════════════════════════════════════════════════════
+
+DURING UPDATE:
+  ✅ database.json is automatically backed up
+  ✅ Backup file: database_backup_YYYY-MM-DD_HH-MM.json
+  ✅ Stored in same folder as database.json
+  ✅ You can restore if needed
+
+AFTER UPDATE:
+  ✅ Your data is unchanged
+  ✅ All clients, fees, partners preserved
+  ✅ All permissions settings preserved
+  ✅ All user accounts preserved
+  ✅ Everything works exactly as before
+
+IF SOMETHING GOES WRONG:
+  ✅ Automatic recovery from backup
+  ✅ Data never lost
+  ✅ Backup file is your safety net
+
+
+📊 EXAMPLE: APPLYING A FEE SCHEDULE UPDATE
+═══════════════════════════════════════════════════════════════════════════════
+
+Scenario: You receive update "FeeSchedule_Improvement_v2.zip"
+
+Contents:
+  • CRM_RBAC_Final_NEW.html    ← New with fee improvements
+  • update_app.bat             ← Runner script
+
+Current State:
+  ✓ 50 clients in system
+  ✓ 200+ fee entries
+  ✓ Complete permission matrix
+  ✓ All user accounts active
+
+Step 1: Extract and Place Files
+  Unzip to C:\Maurya_CRM\
+  You now have:
+    • C:\Maurya_CRM\CRM_RBAC_Final_NEW.html
+    • C:\Maurya_CRM\database.json (existing)
+
+Step 2: Run Update
+  Double-click: update_app.bat
+  
+  Output:
+  ✅ [1/4] Backing up your database...
+  ✅ Backup created: database_backup_2025-06-10_14-30.json
+  ✅ [2/4] Checking for new files...
+  ✅ New HTML found (CRM_RBAC_Final_NEW.html)
+  ✅ HTML updated
+  ✅ [3/4] Verifying database integrity...
+  ✅ Database file intact
+  ✅ [4/4] Update summary
+  ✅ Update completed successfully!
+
+Step 3: Restart Server
+  start_server.bat (as Administrator)
+  
+Result:
+  ✅ 50 clients still there
+  ✅ 200+ fees still there
+  ✅ All permissions intact
+  ✅ New fee features available
+  ✅ Everything works!
+
+
+🛡️ DATA SAFETY GUARANTEES
+═══════════════════════════════════════════════════════════════════════════════
+
+GUARANTEE 1: Automatic Backup
+  Every update automatically creates a timestamped backup:
+    database_backup_2025-06-10_14-30.json
+  This backup is your safety net
+
+GUARANTEE 2: No Data Deletion
+  The update script NEVER deletes database.json
+  If something goes wrong, it restores automatically
+
+GUARANTEE 3: Modular Updates
+  • HTML updates don't affect database
+  • Server updates don't affect database
+  • Settings preserved across updates
+  • User accounts preserved across updates
+
+GUARANTEE 4: Rollback Capability
+  If you want to restore from backup:
+  1. Close the server
+  2. Copy: database_backup_*.json → database.json
+  3. Restart server
+  All data restored instantly
+
+
+📁 BACKUP FILE MANAGEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+Automatic Backups Created:
+  📍 Location: Same folder as database.json
+  📍 Format: database_backup_YYYY-MM-DD_HH-MM.json
+  📍 Naming: Each backup is timestamped
+  📍 Size: Same as database.json (small, ~10KB)
+
+Backup Examples:
+  • database_backup_2025-06-10_14-30.json
+  • database_backup_2025-06-11_09-15.json
+  • database_backup_2025-06-12_16-45.json
+
+Managing Backups:
+  ✅ Keep at least 3-5 recent backups
+  ✅ Delete old backups monthly (optional)
+  ✅ Archive important backups to USB/cloud
+  ✅ Never delete the current database.json
+
+Restoring from Backup (If Needed):
+  1. Stop the server
+  2. Rename: database_backup_*.json → database.json
+  3. Restart server
+  4. All data from that backup is restored
+
+
+🔧 ADVANCED: MANUAL UPDATE (If Script Doesn't Work)
+═══════════════════════════════════════════════════════════════════════════════
+
+If update_app.bat has issues, you can update manually:
+
+Step 1: Backup Database Manually
+  Copy: C:\Maurya_CRM\database.json
+  To: C:\Backups\database_manual_backup.json
+  (This is your safety net)
+
+Step 2: Update HTML
+  Delete: C:\Maurya_CRM\CRM_RBAC_Final.html
+  Rename: C:\Maurya_CRM\CRM_RBAC_Final_NEW.html → CRM_RBAC_Final.html
+
+Step 3: Update Server (Optional)
+  Delete: C:\Maurya_CRM\Server.cs
+  Rename: C:\Maurya_CRM\Server_NEW.cs → Server.cs
+  Run: compile_server.bat
+
+Step 4: Restart
+  Run: start_server.bat (as Administrator)
+
+Step 5: Verify
+  Test that:
+  ✅ App loads at http://localhost:8080
+  ✅ Login works
+  ✅ Your data is there
+  ✅ Everything functions
+
+
+❌ WHAT CAN GO WRONG (And How to Fix)
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM: "database.json went missing"
+  SOLUTION: Automatic recovery
+    • update_app.bat detects this
+    • Restores from backup automatically
+    • If no backup, check Recycle Bin
+
+PROBLEM: "HTML file corrupted after update"
+  SOLUTION: Restore and re-update
+    1. Delete corrupted HTML
+    2. Get fresh copy of CRM_RBAC_Final_NEW.html
+    3. Run update_app.bat again
+
+PROBLEM: "Server.cs won't compile after update"
+  SOLUTION: Contact support with error message
+    • Don't modify the code
+    • Keep the backup ready
+    • Revert to previous database.json if needed
+
+PROBLEM: "Old data disappeared"
+  SOLUTION: Restore from backup
+    1. Stop server
+    2. Copy backup file: database_backup_*.json → database.json
+    3. Restart server
+    4. All data returns
+
+PROBLEM: "Update seemed to fail"
+  SOLUTION: Check backup
+    1. Look for: database_backup_*.json in folder
+    2. If exists, database is safe
+    3. Restart server
+    4. Check if data is there
+
+
+✅ UPDATE CHECKLIST (For Each Update)
+═══════════════════════════════════════════════════════════════════════════════
+
+Before Update:
+  ☐ Server is running (check console window)
+  ☐ No users are logged in
+  ☐ Have backup files/USB ready
+
+During Update:
+  ☐ Run: update_app.bat
+  ☐ Wait for completion message
+  ☐ Check that backup was created
+  ☐ If Server.cs updated: Run compile_server.bat
+  ☐ Wait for compile success
+
+After Update:
+  ☐ Restart: start_server.bat (as Administrator)
+  ☐ Wait 10 seconds for server to start
+  ☐ Open: http://localhost:8080
+  ☐ Login and verify data is there
+  ☐ Test a few operations (add client, view fees, etc.)
+  ☐ All users can login and access data
+
+Verification:
+  ☐ Check database_backup_*.json exists (safety backup)
+  ☐ Check database.json size hasn't changed drastically
+  ☐ Check all your data is intact
+  ☐ Check permissions still work
+  ☐ Check all features work
+
+
+📅 RECOMMENDED MAINTENANCE SCHEDULE
+═══════════════════════════════════════════════════════════════════════════════
+
+Weekly:
+  ✓ Review backup files in folder
+  ✓ Delete backups older than 1 month (keep 4-5 recent)
+
+Monthly:
+  ✓ Archive important backups to external drive/cloud
+  ✓ Test restore process with one backup (optional)
+
+Per Update:
+  ✓ Apply updates using update_app.bat
+  ✓ Verify data is intact after update
+  ✓ Keep backup file for 1 month
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+SUMMARY:
+
+✅ Updates are SAFE — Your data is protected
+✅ Updates are EASY — Just run update_app.bat
+✅ Updates are FAST — Takes 1-2 minutes
+✅ Updates are REVERSIBLE — Backups keep you safe
+
+No more "replace whole system and risk losing data"
+Just simple, safe, modular updates!
+
+═══════════════════════════════════════════════════════════════════════════════
+Maurya & Associates CRM v5.0
+© 2025 Maurya & Associates. All rights reserved.
+═══════════════════════════════════════════════════════════════════════════════

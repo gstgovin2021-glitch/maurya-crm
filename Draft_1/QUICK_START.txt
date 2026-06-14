@@ -1,0 +1,56 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                     MAURYA CRM — QUICK START (5 MINUTES)                      ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+✅ STEP 1: COMPILE SERVER (First Time Only - 1 minute)
+────────────────────────────────────────────────────────────
+  1. Double-click: compile_server.bat
+  2. Wait for: [SUCCESS] ✅ Server compiled successfully!
+  3. Press any key to close
+  
+  ✓ Creates: Maurya_CRM_Server.exe
+
+
+✅ STEP 2: START SERVER (Every Time - 1 minute)
+────────────────────────────────────────────────────────────
+  1. Right-click: start_server.bat
+  2. Select: Run as administrator
+  3. Wait for banner with:
+     ✅ MAURYA CRM — CENTRALIZED LOCAL SERVER
+     
+  ⚠️ KEEP THIS WINDOW OPEN during work hours!
+  ⚠️ MUST RUN AS ADMINISTRATOR for network access!
+
+
+✅ STEP 3: ACCESS FROM YOUR PC (On Same Network - 1 minute)
+────────────────────────────────────────────────────────────
+  Browser URL: http://localhost:8080
+
+
+✅ STEP 4: ACCESS FROM OTHER PCs (Any PC on Network - 2 minutes)
+────────────────────────────────────────────────────────────
+  1. Find Server IP:
+     • On server PC, press: Windows + R
+     • Type: cmd
+     • Type: ipconfig
+     • Look for: IPv4 Address: 192.168.x.x
+     
+  2. On other PC, browser URL:
+     http://192.168.x.x:8080
+
+
+✅ CREDENTIALS (Change these!)
+────────────────────────────────────────────────────────────
+  Admin:    admin@gmail.com    / admin123
+  Manager:  manager@gmail.com  / manager123
+  Employee: employee@gmail.com / employee123
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+That's it! You're ready to go. 🚀
+
+For detailed setup: Read SETUP_GUIDE.txt
+
+═══════════════════════════════════════════════════════════════════════════════

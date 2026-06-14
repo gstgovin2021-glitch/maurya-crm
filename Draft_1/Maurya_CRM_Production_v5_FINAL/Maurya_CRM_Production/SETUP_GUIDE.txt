@@ -1,0 +1,351 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║              MAURYA CRM v5.0 — PRODUCTION DEPLOYMENT GUIDE                   ║
+║              Centralized Local Server Edition                                 ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+
+📋 TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════
+  1. System Requirements
+  2. Installation Steps
+  3. Server Configuration
+  4. Client Access (Other PCs)
+  5. User Management & Passwords
+  6. Troubleshooting
+  7. Backup & Restore
+  8. Features & Permissions
+
+
+═══════════════════════════════════════════════════════════════════════════════
+1. SYSTEM REQUIREMENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+SERVER PC:
+  • Windows 7 / 8 / 10 / 11
+  • .NET Framework 4.5+ OR .NET 6+ SDK installed
+  • 100 MB free disk space
+  • Continuous power (should stay on during work hours)
+  • Connected to local network (not internet-dependent)
+
+CLIENT PCs:
+  • Any PC on the same network
+  • Any modern browser (Chrome, Firefox, Safari, Edge)
+  • No software installation needed
+
+
+═══════════════════════════════════════════════════════════════════════════════
+2. INSTALLATION STEPS (5 minutes)
+═══════════════════════════════════════════════════════════════════════════════
+
+STEP 1: Prepare Server Folder
+  • Create folder: C:\Maurya_CRM\
+  • Copy all files into this folder:
+    ✓ CRM_RBAC_Final.html
+    ✓ Server.cs
+    ✓ database.json
+    ✓ compile_server.bat
+    ✓ start_server.bat
+
+STEP 2: Compile the Server (First Time Only)
+  • Double-click: compile_server.bat
+  • Wait for message: [SUCCESS] ✅ Server compiled successfully!
+  • This creates: Maurya_CRM_Server.exe (about 50KB)
+  • If compilation fails, install .NET Framework:
+    https://dotnet.microsoft.com/download/dotnet-framework
+
+STEP 3: Start the Server
+  • Right-click: start_server.bat
+  • Select: Run as administrator
+  • ⚠️ IMPORTANT: Must run as admin for network access!
+  
+  You should see:
+  ┌─────────────────────────────────────────────┐
+  │ ✅ MAURYA CRM — CENTRALIZED LOCAL SERVER   │
+  │                                             │
+  │ Mode: Network Access                        │
+  │ Port: 8080                                  │
+  │ Access URLs:                                │
+  │   • Local PC: http://localhost:8080         │
+  │   • Other PCs: http://<SERVER-IP>:8080      │
+  └─────────────────────────────────────────────┘
+
+STEP 4: Test on Server PC
+  • Open browser
+  • Visit: http://localhost:8080
+  • You should see the login screen
+
+
+═══════════════════════════════════════════════════════════════════════════════
+3. SERVER CONFIGURATION
+═══════════════════════════════════════════════════════════════════════════════
+
+FINDING YOUR SERVER'S IP ADDRESS:
+  1. On server PC, press: Windows + R
+  2. Type: cmd
+  3. Type: ipconfig
+  4. Look for line: "IPv4 Address: 192.168.x.x" (or 10.0.x.x)
+  5. That's your SERVER-IP
+
+Example: If your server IP is 192.168.1.100
+  • Server PC:        http://localhost:8080
+  • Other PCs:        http://192.168.1.100:8080
+
+NETWORK PERMISSIONS:
+  • If server won't start, Windows Firewall is blocking it
+  • Solution 1: Run as Administrator
+  • Solution 2: Add exception in Windows Firewall for port 8080
+  • Solution 3: Temporarily disable firewall (not recommended)
+
+KEEPING SERVER RUNNING:
+  • Leave the console window open while server is running
+  • Don't close or minimize the window
+  • If closed, click start_server.bat again
+  • Server saves data to database.json automatically
+
+
+═══════════════════════════════════════════════════════════════════════════════
+4. CLIENT ACCESS (Other PCs on Network)
+═══════════════════════════════════════════════════════════════════════════════
+
+ACCESSING FROM OTHER PCs:
+  1. On any PC on your network
+  2. Open browser (Chrome, Firefox, Safari, Edge)
+  3. Enter URL: http://<SERVER-IP>:8080
+     Example: http://192.168.1.100:8080
+  4. You see the login screen
+  5. Enter credentials and click Sign In
+
+CREATING DESKTOP SHORTCUTS:
+  1. Right-click on desktop
+  2. Select: New → Shortcut
+  3. Enter URL: http://<SERVER-IP>:8080
+  4. Name it: Maurya CRM
+  5. Click Finish
+  6. Pin to Taskbar for quick access
+
+
+═══════════════════════════════════════════════════════════════════════════════
+5. USER MANAGEMENT & PASSWORDS
+═══════════════════════════════════════════════════════════════════════════════
+
+DEFAULT USERS (Change these immediately!):
+  
+  Role: ADMIN
+    Email:    admin@gmail.com
+    Password: admin123
+    ✓ Can access everything
+    ✓ Can manage permissions via Access Management page
+    ✓ Can manage users (coming soon)
+  
+  Role: MANAGER  
+    Email:    manager@gmail.com
+    Password: manager123
+    ✓ Can add/view clients
+    ✓ Can manage fees
+    ✓ Can backup data
+    ✗ Cannot manage users
+    ✗ Cannot view finance reports
+  
+  Role: EMPLOYEE
+    Email:    employee@gmail.com
+    Password: employee123
+    ✓ Can add clients only
+    ✗ Cannot view master client database
+    ✗ Cannot manage anything else
+
+CHANGING PASSWORD (Know Current Password):
+  1. After login, click user profile (top right)
+  2. Click: 🔒 Change Password
+  3. Enter current password
+  4. Enter new password (min 6 characters)
+  5. Confirm new password
+  6. Click: Update Password
+
+FORGOT PASSWORD (Don't Know Current Password):
+  1. On login screen, click: 🔐 Forgot Password?
+  2. Enter your email address
+  3. Check server console for OTP code (in development mode)
+  4. Enter OTP in the app
+  5. Create new password
+  6. Click: Verify OTP & Reset
+
+PRODUCTION EMAIL SETUP (Optional):
+  To send OTP via real email instead of console:
+  1. Edit Server.cs
+  2. Find the SendOTPEmail function
+  3. Configure SMTP settings for your email provider
+  4. Recompile: compile_server.bat
+  5. Restart server
+
+
+═══════════════════════════════════════════════════════════════════════════════
+6. TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM: "Cannot connect to server" error
+  SOLUTION:
+    1. Check server PC console is still running
+    2. Verify correct IP address (run ipconfig on server)
+    3. Check Windows Firewall allows port 8080
+    4. Try: http://localhost:8080 on same PC as server
+
+PROBLEM: "Access Denied" when trying to access a feature
+  SOLUTION:
+    1. Login as Admin
+    2. Go to: 🔐 Access Management
+    3. Check which modules are enabled for your role
+    4. Toggle the switch for the module you need
+    5. Logout and login again as that user
+
+PROBLEM: Button doesn't show on screen even though I have access
+  SOLUTION:
+    1. Refresh the page (Ctrl+F5)
+    2. Clear browser cache
+    3. Try different browser
+    4. Logout and login again
+
+PROBLEM: Server.exe won't compile
+  SOLUTION:
+    1. Install .NET Framework 4.5+
+    2. Or install .NET 6 SDK from: dotnet.microsoft.com
+    3. Restart computer
+    4. Try compile_server.bat again
+
+PROBLEM: Data not saving
+  SOLUTION:
+    1. Check database.json file exists in the folder
+    2. Make sure folder is writable (not read-only)
+    3. Check server console for error messages
+    4. Restart server
+
+
+═══════════════════════════════════════════════════════════════════════════════
+7. BACKUP & RESTORE
+═══════════════════════════════════════════════════════════════════════════════
+
+AUTOMATIC BACKUPS:
+  • Every time you logout, a snapshot is saved
+  • Stored in browser's local storage
+  • Maximum 10 snapshots kept
+
+MANUAL BACKUP:
+  1. Login as Admin
+  2. Go to: 💾 Backup & Restore
+  3. Click: 📥 Export as JSON
+  4. Save file: backup_YYYY-MM-DD.json
+  5. Store in secure location
+
+RESTORE FROM BACKUP:
+  1. Login as Admin
+  2. Go to: 💾 Backup & Restore
+  3. Drag & drop backup file OR click to browse
+  4. Confirm restore
+  5. All data restored instantly
+
+SERVER BACKUP (Recommended):
+  • Every week, copy database.json to a backup location
+  • Example: D:\Backups\Maurya_CRM\database.json
+  • This ensures data survives if server PC fails
+
+
+═══════════════════════════════════════════════════════════════════════════════
+8. FEATURES & PERMISSIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+ADMIN can:
+  ✅ Access all modules
+  ✅ Manage client master database
+  ✅ View financial reports
+  ✅ Configure permissions via Access Management
+  ✅ Manage all data & backups
+  ✅ View partner summary
+  ✅ Manage fee schedules
+
+MANAGER can:
+  ✅ Add clients (but not edit master database)
+  ✅ Manage fee schedules
+  ✅ Backup & restore data
+  ✅ View dashboard
+  ❌ View finance reports
+  ❌ Manage permissions
+  ❌ Delete records
+
+EMPLOYEE can:
+  ✅ Add clients
+  ✅ View dashboard
+  ❌ Edit existing clients
+  ❌ View master client database
+  ❌ Manage anything else
+
+PERMISSION MATRIX (Admin Control):
+  Admin can dynamically toggle which features each role can access:
+  1. Login as Admin
+  2. Go to: 🔐 Access Management
+  3. Use toggle switches to grant/revoke access
+  4. Changes take effect immediately for all users
+
+BUTTON VISIBILITY:
+  • Buttons are completely HIDDEN if user lacks permission (not just disabled)
+  • User cannot click if permission denied
+  • On next page navigation, UI refreshes with current permissions
+
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+First Time Setup:
+  1. Create folder: C:\Maurya_CRM\
+  2. Copy all files into it
+  3. Double-click: compile_server.bat
+  4. Right-click: start_server.bat → Run as administrator
+  5. Open: http://localhost:8080
+
+Daily Usage:
+  1. Start: start_server.bat (as administrator)
+  2. Access from any PC: http://<SERVER-IP>:8080
+  3. Login with your credentials
+  4. Work normally
+  5. Server keeps all data in sync
+
+Emergency (Data Lost):
+  1. Stop server
+  2. Copy backup file to database.json
+  3. Restart server
+  4. All data restored
+
+
+═══════════════════════════════════════════════════════════════════════════════
+SUPPORT & DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Files Included:
+  • CRM_RBAC_Final.html       ← Web interface
+  • Server.cs                 ← Server source code
+  • Maurya_CRM_Server.exe     ← Compiled server (after first compile)
+  • database.json             ← Your data (auto-synced)
+  • compile_server.bat        ← Compile script
+  • start_server.bat          ← Startup script
+  • SETUP_GUIDE.txt           ← This file
+
+Key Ports:
+  • 8080 (HTTP) — Application access
+
+Key Folders to Protect:
+  • C:\Maurya_CRM\           ← Keep all files here
+  • database.json            ← Your database (backup weekly!)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Ready to deploy? Follow the Installation Steps above!
+Questions? Check the Troubleshooting section.
+
+Good luck! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
+Maurya & Associates CRM v5.0 — Production Edition
+© 2025 Maurya & Associates. All rights reserved.
+═══════════════════════════════════════════════════════════════════════════════
