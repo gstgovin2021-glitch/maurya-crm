@@ -41,7 +41,7 @@ OPTION C: Install Visual Studio Community (Full Featured)
   1. Go to: https://visualstudio.microsoft.com/downloads/
   2. Download: Visual Studio Community (Free)
   3. Run installer
-  4. Select: "Desktop development with C++"
+  4. Select: ".NET desktop development"
   5. Complete installation
   6. Restart computer
   7. Run: compile_server.bat again
